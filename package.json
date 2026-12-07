@@ -1,0 +1,69 @@
+{
+  "name": "madina-medical-desktop",
+  "version": "1.2.1",
+  "description": "Madina Medical - offline pharmacy POS, inventory and patient records",
+  "author": "Madina Medical",
+  "engines": {
+    "node": ">=24.0.0",
+    "npm": ">=11.0.0"
+  },
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev:vite": "vite --host 0.0.0.0",
+    "dev:electron": "npm run build:electron:main && wait-on http-get://127.0.0.1:5173 && cross-env VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron .",
+    "dev": "concurrently -k \"npm run dev:vite\" \"npm run dev:electron\"",
+    "start": "npm run build:app && electron .",
+    "build:electron:main": "tsc -p tsconfig.electron.json",
+    "build:vite": "vite build",
+    "build:app": "npm run build:electron:main && npm run build:vite",
+    "build:electron": "npm run build:app && electron-builder",
+    "build": "npm run build:app",
+    "package:win": "npm run build:app && electron-builder --win nsis",
+    "package:source": "node scripts/package-source.mjs",
+    "release:checksums": "node scripts/write-checksums.mjs",
+    "package:handoff": "node scripts/package-handoff.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.electron.json --noEmit",
+    "test:unit": "vitest run",
+    "test": "npm run test:unit",
+    "check": "npm run typecheck && npm run test && npm run build:app",
+    "repair:native": "electron-rebuild -f -w better-sqlite3",
+    "rebuild:electron": "npm run repair:native",
+    "rebuild:node": "npm rebuild better-sqlite3",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.0.3",
+    "lucide-react": "^0.475.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^4.2.1",
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^22.20.5",
+    "@types/react": "^18.3.31",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^6.1.2",
+    "archiver": "8.0.0",
+    "concurrently": "^9.1.2",
+    "cross-env": "^7.0.3",
+    "electron": "45.6.0",
+    "electron-builder": "^26.18.0",
+    "typescript": "^5.7.3",
+    "vite": "^8.3.5",
+    "vitest": "^5.0.5",
+    "wait-on": "^8.0.2"
+  },
+  "overrides": {
+    "cross-spawn": "7.1.2",
+    "minimatch": "11.0.10",
+    "tar": "8.1.0"
+  },
+  "allowScripts": {
+    "better-sqlite3@13.0.3": true,
+    "fsevents": false,
+    "electron@45.6.0": true,
+    "electron-winstaller@5.4.0": true
+  }
+}

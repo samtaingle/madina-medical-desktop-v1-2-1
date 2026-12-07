@@ -1,0 +1,57 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+dist-electron/
+release/
+out/
+build/
+
+# SQLite databases, WAL/SHM sidecars & restore staging files
+*.sqlite
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-*
+*.db
+*.db-shm
+*.db-wal
+*.pending
+*.safety.*
+*PRE_RESTORE*
+restore-pending*
+
+# Backups & user data directories
+*.mbak
+*.mbak.*
+*.bak
+backups/
+phase1-safety-backup/
+user-data/
+app-data/
+
+# Secrets, cryptographic keys & environment files
+.env
+.env.*
+*.dpapi
+*.key
+*.pem
+*.pfx
+*.p12
+*.crt
+*.cer
+*master.key*
+
+# Diagnostic logs, temporary test sandboxes & archives
+logs/
+*.log
+*.log.*
+tmp/
+temp/
+.tmp/
+*.zip
+madina-electron-e2e-*/
+madina-medical-test-*/
+
+# OS artifacts
+.DS_Store
+Thumbs.db
